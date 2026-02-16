@@ -105,12 +105,6 @@ export default function AdventureCard({ adventure }: AdventureCardProps) {
 
         {/* Footer */}
         <div className="flex items-center justify-between">
-          <div>
-            <p className="text-2xl font-bold text-primary">
-              ₨{adventure.price.toLocaleString()}
-            </p>
-            <p className="text-xs text-foreground/60">per person</p>
-          </div>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}

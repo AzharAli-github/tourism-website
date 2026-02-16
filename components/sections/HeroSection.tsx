@@ -64,7 +64,7 @@ export default function HeroSection() {
         {/* Main Title */}
         <motion.h1
           variants={itemVariants}
-          className="text-5xl md:text-6xl font-bold text-primary text-center mb-6 text-balance"
+          className="text-5xl md:text-6xl font-bold text-foreground text-center mb-6 text-balance"
         >
           Explore the Beauty of Adventure
         </motion.h1>

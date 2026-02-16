@@ -154,7 +154,7 @@ export default function BookingsPage() {
                 whileTap={{ scale: 0.95 }}
                 className="w-full py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-all"
               >
-                Proceed to Payment
+                Make an Inquiry
               </motion.button>
 
               <p className="text-xs text-foreground/60 text-center mt-4">

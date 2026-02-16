@@ -43,7 +43,7 @@ export default function VehicleCard({ vehicle }: VehicleCardProps) {
         <img
           src={vehicle.image || "/placeholder.svg"}
           alt={vehicle.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-center"
         />
         <motion.div
           initial={{ opacity: 0 }}
@@ -125,12 +125,6 @@ export default function VehicleCard({ vehicle }: VehicleCardProps) {
 
         {/* Footer */}
         <div className="flex items-center justify-between">
-          <div>
-            <p className="text-2xl font-bold text-primary">
-              ₨{vehicle.pricePerDay.toLocaleString()}
-            </p>
-            <p className="text-xs text-foreground/60">per day</p>
-          </div>
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}

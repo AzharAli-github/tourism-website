@@ -9,21 +9,21 @@ const TESTIMONIALS = [
     location: 'Islamabad',
     rating: 5,
     text: 'Amazing experience! The guides were knowledgeable and the itinerary was perfectly planned. Highly recommended!',
-    image: '/api/placeholder?width=100&height=100&text=Ahmed',
+    image: '/images/personOne.jpg',
   },
   {
     name: 'Fatima Khan',
     location: 'Karachi',
     rating: 5,
     text: 'Best adventure booking platform I have used. The customer service was exceptional and helpful throughout my trip.',
-    image: '/api/placeholder?width=100&height=100&text=Fatima',
+    image: '/images/personTwo.jpg',
   },
   {
     name: 'Muhammad Ali',
     location: 'Lahore',
     rating: 4,
     text: 'Great vehicle fleet and competitive prices. The booking process was smooth and hassle-free.',
-    image: '/api/placeholder?width=100&height=100&text=Muhammad',
+    image: '/images/personThree.avif',
   },
 ]
 
