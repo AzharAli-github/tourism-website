@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useSelector, useDispatch } from 'react-redux'
 import { RootState } from '@/lib/store'
@@ -15,12 +15,23 @@ const DIFFICULTIES = ['Easy', 'Medium', 'Hard']
 
 export default function AdventuresSection() {
   const dispatch = useDispatch()
+  const gridRef = useRef<HTMLDivElement>(null)
   const adventures = useSelector((state: RootState) => state.adventures.items)
   const filters = useSelector((state: RootState) => state.filters.adventure)
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [selectedDifficulty, setSelectedDifficulty] = useState<string | null>(null)
+  const [showAllAdventures, setShowAllAdventures] = useState(false)
 
   const sortedAdventures = adventures
+  const displayedAdventures = showAllAdventures ? sortedAdventures : sortedAdventures.slice(0, 9)
+  const hasMoreAdventures = sortedAdventures.length > 9
+
+  // Scroll to grid when showing more adventures
+  useEffect(() => {
+    if (showAllAdventures && gridRef.current) {
+      gridRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [showAllAdventures])
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -60,14 +71,15 @@ export default function AdventuresSection() {
 
         {/* Adventures Grid */}
         <motion.div
+          ref={gridRef}
+          key={showAllAdventures}
           variants={containerVariants}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
+          animate="visible"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {sortedAdventures.length > 0 ? (
-            sortedAdventures.map((adventure) => (
+          {displayedAdventures.length > 0 ? (
+            displayedAdventures.map((adventure) => (
               <motion.div key={adventure.id} variants={itemVariants}>
                 <AdventureCard adventure={adventure} />
               </motion.div>
@@ -80,6 +92,25 @@ export default function AdventuresSection() {
             </div>
           )}
         </motion.div>
+
+        {/* See More Button */}
+        {hasMoreAdventures && !showAllAdventures && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="flex justify-center mt-12"
+          >
+            <Button
+              onClick={() => setShowAllAdventures(true)}
+              className="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-semibold transition-all"
+              size="lg"
+            >
+              See More Adventures
+            </Button>
+          </motion.div>
+        )}
       </div>
 
       {/* WhatsApp Chat Button */}

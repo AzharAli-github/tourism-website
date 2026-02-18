@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useSelector, useDispatch } from 'react-redux'
 import { RootState } from '@/lib/store'
@@ -11,11 +11,22 @@ const VEHICLE_TYPES = ['All', 'SUV', 'Sedan', 'Pickup Truck', 'Minivan', 'Bus', 
 
 export default function VehiclesSection() {
   const dispatch = useDispatch()
+  const gridRef = useRef<HTMLDivElement>(null)
   const vehicles = useSelector((state: RootState) => state.vehicles.items)
   const filters = useSelector((state: RootState) => state.filters.vehicle)
   const [selectedType, setSelectedType] = useState<string | null>(null)
+  const [showAllVehicles, setShowAllVehicles] = useState(false)
 
   const sortedVehicles = vehicles
+  const displayedVehicles = showAllVehicles ? sortedVehicles : sortedVehicles.slice(0, 9)
+  const hasMoreVehicles = sortedVehicles.length > 9
+
+  // Scroll to grid when showing more vehicles
+  useEffect(() => {
+    if (showAllVehicles && gridRef.current) {
+      gridRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [showAllVehicles])
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -55,14 +66,15 @@ export default function VehiclesSection() {
 
         {/* Vehicles Grid */}
         <motion.div
+          ref={gridRef}
+          key={showAllVehicles}
           variants={containerVariants}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
+          animate="visible"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {sortedVehicles.length > 0 ? (
-            sortedVehicles.map((vehicle) => (
+          {displayedVehicles.length > 0 ? (
+            displayedVehicles.map((vehicle) => (
               <motion.div key={vehicle.id} variants={itemVariants}>
                 <VehicleCard vehicle={vehicle} />
               </motion.div>
@@ -75,6 +87,24 @@ export default function VehiclesSection() {
             </div>
           )}
         </motion.div>
+
+        {/* See More Button */}
+        {hasMoreVehicles && !showAllVehicles && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="flex justify-center mt-12"
+          >
+            <button
+              onClick={() => setShowAllVehicles(true)}
+              className="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-semibold transition-all"
+            >
+              See More Vehicles
+            </button>
+          </motion.div>
+        )}
       </div>
     </section>
   )
